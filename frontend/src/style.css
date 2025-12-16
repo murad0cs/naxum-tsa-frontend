@@ -1,0 +1,201 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: #ffffff;
+  color: #333;
+}
+
+#app {
+  height: 100%;
+  overflow: hidden;
+}
+
+.scroll-container {
+  height: 100%;
+  overflow-y: auto;
+  scroll-snap-type: y mandatory;
+  scroll-behavior: smooth;
+}
+
+.page-section {
+  height: 100vh;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.page-section > section {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.page-section > header {
+  flex: none;
+}
+
+/* Home section - header overlays on hero */
+.page-section.home-section {
+  position: relative;
+}
+
+.page-section.home-section > header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+}
+
+.page-section.home-section > section {
+  height: 100%;
+}
+
+.page-section > footer {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Allow Products section to scroll internally */
+.page-section > section.overflow-y-auto {
+  overflow-y: auto;
+  align-items: flex-start;
+}
+
+.page-section.last-page {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.page-section.last-page > section:first-child {
+  flex: none;
+}
+
+.page-section.last-page > section:nth-child(2) {
+  flex: 1;
+  display: flex;
+  align-items: center;
+}
+
+.page-section.last-page > footer {
+  flex: none;
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-primary text-white px-6 py-3 font-medium text-sm tracking-wider transition-all duration-300 hover:bg-blue-700;
+  }
+
+  .btn-secondary {
+    @apply border-2 border-primary text-primary px-6 py-3 font-medium text-sm tracking-wider transition-all duration-300 hover:bg-primary hover:text-white;
+  }
+}
+
+/* Modal Transitions */
+.modal-enter-active {
+  transition: opacity 0.3s ease;
+}
+
+.modal-leave-active {
+  transition: opacity 0.2s ease;
+}
+
+.modal-enter-from,
+.modal-leave-to {
+  opacity: 0;
+}
+
+.modal-enter-active .modal-content {
+  animation: modal-in 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.modal-leave-active .modal-content {
+  animation: modal-out 0.2s ease-in forwards;
+}
+
+@keyframes modal-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.9) translateY(-30px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes modal-out {
+  0% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.95) translateY(10px);
+  }
+}
+
+/* Fade Transition */
+.fade-enter-active,
+.fade-leave-active {
+  transition: opacity 0.3s ease;
+}
+
+.fade-enter-from,
+.fade-leave-to {
+  opacity: 0;
+}
+
+/* Slide Up Transition (for success toast) */
+.slide-up-enter-active {
+  transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.slide-up-leave-active {
+  transition: all 0.3s ease-in;
+}
+
+.slide-up-enter-from,
+.slide-up-leave-to {
+  opacity: 0;
+  transform: translateY(30px);
+}
+
+/* Slide Down Transition (for error messages) */
+.slide-down-enter-active {
+  transition: all 0.2s ease-out;
+}
+
+.slide-down-leave-active {
+  transition: all 0.15s ease-in;
+}
+
+.slide-down-enter-from {
+  opacity: 0;
+  transform: translateY(-10px);
+}
+
+.slide-down-leave-to {
+  opacity: 0;
+  transform: translateY(-5px);
+}
